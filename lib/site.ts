@@ -9,6 +9,7 @@ export const siteConfig = {
   location: "Chennai, India",
   email: "yusufamjhera@gmail.com",
   github: "https://github.com/yusufamjhera-code",
+  sourceCode: "https://github.com/yusufamjhera-code/YusufOS-Portfolio",
   linkedin: "https://linkedin.com/in/yusuf-amjherawala",
   resume: {
     path: "/Yusuf_Amjherawala_Resume.pdf",

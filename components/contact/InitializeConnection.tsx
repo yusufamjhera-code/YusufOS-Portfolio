@@ -26,36 +26,15 @@ export const InitializeConnection: FC = () => {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [statusMessage, setStatusMessage] = useState("");
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus("submitting");
-    setStatusMessage("");
-
-    try {
-      const endpoint =
-        process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT ??
-        "https://formspree.io/f/xanyjwba";
-
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body: JSON.stringify({
-          ...formData,
-          _subject: `[YusufOS] ${formData.subject}`,
-        }),
-      });
-
-      if (response.ok) {
-        setStatus("success");
-        setStatusMessage("Message sent successfully! I'll get back to you soon.");
-        setFormData({ name: "", email: "", subject: "", message: "" });
-      } else {
-        throw new Error("Failed to send message");
-      }
-    } catch {
-      setStatus("error");
-      setStatusMessage("Failed to send message. Please try again or email directly.");
-    }
+    const subject = encodeURIComponent(`[YusufOS] ${formData.subject}`);
+    const body = encodeURIComponent(
+      `Hi Yusuf,\n\n${formData.message}\n\n— ${formData.name}\n${formData.email}`
+    );
+    window.location.href = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
+    setStatus("success");
+    setStatusMessage("Opening your email app to send the message...");
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -339,7 +318,7 @@ export const InitializeConnection: FC = () => {
                 size="lg"
                 className="w-full"
               >
-                <a href={siteConfig.github} target="_blank" rel="noopener noreferrer">
+                <a href={siteConfig.sourceCode} target="_blank" rel="noopener noreferrer">
                   <GitBranch className="h-5 w-5 mr-2" />
                   View on GitHub
                 </a>
