@@ -1,0 +1,40 @@
+export const siteConfig = {
+  name: "Yusuf Amjherawala",
+  title: "YusufOS | Intelligent Engineering Workspace",
+  tagline: "Intelligent Engineering Workspace",
+  subtitle: "AI Engineer • Backend Developer • Full Stack Developer • Researcher",
+  description:
+    "AI Engineer • Backend Developer • Full Stack Developer • Researcher. Building intelligent software products through scalable architecture, modern engineering, and thoughtful design.",
+  domain: "https://yusufos.web.app",
+  location: "Chennai, India",
+  email: "yusufamjhera@gmail.com",
+  github: "https://github.com/yusufamjhera-code",
+  linkedin: "https://linkedin.com/in/yusuf-amjherawala",
+  resume: {
+    path: "/Yusuf_Amjherawala_Resume.pdf",
+    updated: "Updated 2026",
+  },
+  availability: "Open to opportunities",
+  socials: [
+    { name: "GitHub", href: "https://github.com/yusufamjhera-code" },
+    { name: "LinkedIn", href: "https://linkedin.com/in/yusuf-amjherawala" },
+    { name: "Email", href: "mailto:yusufamjhera@gmail.com" },
+  ],
+  version: "1.0.0",
+  build: "Build 2026.08",
+  stack: [
+    { name: "Next.js 16", icon: "Code" },
+    { name: "React 19", icon: "Code" },
+    { name: "TypeScript", icon: "Code" },
+    { name: "Tailwind CSS 4", icon: "Terminal" },
+    { name: "Framer Motion", icon: "Zap" },
+  ],
+  versions: {
+    "Next.js": "16.2.10",
+    React: "19.2.4",
+    TypeScript: "5.9.3",
+    "Tailwind CSS": "4.3.3",
+    "Framer Motion": "12.42.2",
+    "Lucide React": "1.25.0",
+  },
+} as const;

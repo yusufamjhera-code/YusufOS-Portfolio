@@ -1,26 +1,824 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ---- Hide scrollbars (mobile dock overflow) ---- */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ================================================================
+   YusufOS — Design Tokens — "Terminal Code" theme
+   A VS Code dark-terminal inspired palette (mint #4EC9B0 accent,
+   syntax highlight colors, JetBrains Mono). Dark is the default;
+   `.light` switches to a light "editor" palette.
+   ================================================================ */
+
+:root {
+  /* ---- Surface tokens ---- */
+  --surface-primary: #181818;
+  --surface-secondary: #1e1e1e;
+  --surface-tertiary: #252526;
+  --surface-overlay: rgba(30, 30, 30, 0.72);
+  --surface-floating: #2a2a2b;
+
+  /* ---- Text tokens ---- */
+  --text-primary: #d4d4d4;
+  --text-secondary: #a8a8a8;
+  --text-muted: #858585;
+  --text-disabled: #6e6e6e;
+
+  /* ---- Accent tokens ---- */
+  --accent-primary: #4ec9b0;
+  --accent-secondary: #569cd6;
+  --accent-success: #27c93f;
+  --accent-warning: #ffbd2e;
+  --accent-error: #ff5f56;
+
+  /* ---- Border tokens ---- */
+  --border-primary: #3a3a3a;
+  --border-subtle: rgba(212, 212, 212, 0.12);
+  --border-focus: #4ec9b0;
+
+  /* ---- Gradient tokens ---- */
+  --gradient-primary: linear-gradient(135deg, #4ec9b0 0%, #2aa88d 100%);
+  --gradient-accent: linear-gradient(135deg, #569cd6 0%, #3b7cc4 100%);
+  --gradient-success: linear-gradient(135deg, #27c93f 0%, #1ba130 100%);
+
+  /* ---- Semantic aliases (shadcn-compatible) ---- */
+  --background: var(--surface-primary);
+  --foreground: var(--text-primary);
+  --card: var(--surface-tertiary);
+  --card-foreground: var(--text-primary);
+  --popover: var(--surface-floating);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--accent-primary);
+  --primary-foreground: #0b1210;
+  --secondary: #2d2d2d;
+  --secondary-foreground: var(--text-primary);
+  --muted: #252526;
+  --muted-foreground: var(--text-secondary);
+  --accent: #2d2d2d;
+  --accent-foreground: var(--text-primary);
+  --destructive: var(--accent-error);
+  --destructive-foreground: #ffffff;
+  --border: var(--border-primary);
+  --input: #3f3f3f;
+  --ring: var(--accent-primary);
+
+  /* ---- Motion tokens ---- */
+  --motion-fast: 150ms;
+  --motion-normal: 250ms;
+  --motion-slow: 400ms;
+  --motion-page: 500ms;
+  --motion-modal: 300ms;
+  --motion-hover: 200ms;
+}
+
+.light {
+  --surface-primary: #ffffff;
+  --surface-secondary: #f6f6f6;
+  --surface-tertiary: #fbfbfb;
+  --surface-overlay: rgba(255, 255, 255, 0.72);
+  --surface-floating: #ffffff;
+
+  --text-primary: #1f1f1f;
+  --text-secondary: #4a4a4a;
+  --text-muted: #6e6e6e;
+  --text-disabled: #9a9a9a;
+
+  --accent-primary: #0f8f74;
+  --accent-secondary: #1a6fc4;
+  --accent-success: #15803d;
+  --accent-warning: #b45309;
+  --accent-error: #dc2626;
+
+  --border-primary: #e4e4e4;
+  --border-subtle: rgba(15, 15, 15, 0.08);
+  --border-focus: #0f8f74;
+
+  --gradient-primary: linear-gradient(135deg, #0f8f74 0%, #0c6e5a 100%);
+  --gradient-accent: linear-gradient(135deg, #1a6fc4 0%, #15589c 100%);
+  --gradient-success: linear-gradient(135deg, #15803d 0%, #116b33 100%);
+
+  --background: var(--surface-primary);
+  --foreground: var(--text-primary);
+  --card: var(--surface-tertiary);
+  --card-foreground: var(--text-primary);
+  --popover: var(--surface-floating);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--accent-primary);
+  --primary-foreground: #ffffff;
+  --secondary: #f1f1f1;
+  --secondary-foreground: var(--text-primary);
+  --muted: #f1f1f1;
+  --muted-foreground: var(--text-secondary);
+  --accent: #f1f1f1;
+  --accent-foreground: var(--text-primary);
+  --destructive: var(--accent-error);
+  --destructive-foreground: #ffffff;
+  --border: var(--border-primary);
+  --input: #d9d9d9;
+  --ring: var(--accent-primary);
+}
+
+/* ================================================================
+   Tailwind v4 theme mapping
+   `@theme inline` resolves utilities to the runtime CSS variables
+   above so `.dark` / `.light` class switching works.
+   ================================================================ */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-focus: var(--border-focus);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-surface: var(--surface-primary);
+  --color-surface-primary: var(--surface-primary);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-tertiary: var(--surface-tertiary);
+  --color-surface-overlay: var(--surface-overlay);
+  --color-surface-floating: var(--surface-floating);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  --color-success: var(--accent-success);
+  --color-warning: var(--accent-warning);
+  --color-error: var(--accent-error);
+  --color-danger: var(--accent-error);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-display: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  /* ---- Radius tokens ---- */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-full: 9999px;
+
+  /* ---- Shadow tokens (soft elevation, SPS 7.17) ---- */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+  --shadow-md: 0 4px 8px -2px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.08);
+  --shadow-lg: 0 12px 24px -6px rgb(0 0 0 / 0.14), 0 4px 8px -4px rgb(0 0 0 / 0.08);
+  --shadow-xl: 0 24px 48px -12px rgb(0 0 0 / 0.2), 0 8px 16px -8px rgb(0 0 0 / 0.1);
+  --shadow-glow: 0 0 24px rgb(78 201 176 / 0.18), 0 0 64px rgb(78 201 176 / 0.08);
+  --shadow-mint-glow: 0 0 18px rgb(78 201 176 / 0.22), 0 0 42px rgb(78 201 176 / 0.1);
+
+  /* ---- Easing tokens ---- */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --ease-decelerate: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-accelerate: cubic-bezier(0.7, 0, 0.84, 0);
+
+  /* ---- Custom animations ---- */
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-bounce-y: bounce-y 2s ease-in-out infinite;
+  --animate-blink: blink 1s step-end infinite;
+  --animate-flicker: flicker 8s linear infinite;
+  --animate-caret: caret 1s step-end infinite;
+  --animate-marquee-x: marquee-x 30s linear infinite;
+
+  @keyframes bounce-y {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes caret {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes flicker {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    41% {
+      opacity: 0.92;
+    }
+    43% {
+      opacity: 1;
+    }
+    70% {
+      opacity: 0.96;
+    }
+    72% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes marquee-x {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ================================================================
+   Base styles
+   ================================================================ */
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--ring);
+    color: var(--background);
+  }
 }
+
+/* ---- Custom scrollbar ---- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* ---- Accessibility: visible focus ---- */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ================================================================
+   Custom cursor
+   ================================================================ */
+
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform;
+  display: none;
+}
+
+html.custom-cursor .cursor-dot,
+html.custom-cursor .cursor-ring {
+  display: block;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent-primary);
+  box-shadow: 0 0 10px var(--accent-primary);
+}
+
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid rgba(78, 201, 176, 0.55);
+  transition:
+    width 0.2s ease,
+    height 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.cursor-ring.cursor-ring-hover {
+  width: 58px;
+  height: 58px;
+  border-color: rgba(39, 201, 63, 0.6);
+  background: rgba(78, 201, 176, 0.08);
+}
+
+/* ================================================================
+   Terminal chrome utilities
+   ================================================================ */
+
+/* macOS window traffic lights */
+.win-dots {
+  display: flex;
+  gap: 6px;
+}
+.win-dots > span {
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+}
+.win-dot-red {
+  background: #ff5f56;
+}
+.win-dot-yellow {
+  background: #ffbd2e;
+}
+.win-dot-green {
+  background: #27c93f;
+}
+
+/* Dotted grid backdrop (terminal blueprint) */
+.terminal-grid {
+  background-image: radial-gradient(var(--border-subtle) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Horizontal scanline sheen */
+.terminal-scanlines::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    rgba(255, 255, 255, 0.015) 2px,
+    rgba(255, 255, 255, 0.015) 4px
+  );
+}
+
+/* Code-syntax text helpers */
+.text-token-blue {
+  color: #569cd6;
+}
+.text-token-orange {
+  color: #ce9178;
+}
+.text-token-purple {
+  color: #c586c0;
+}
+.text-token-mint {
+  color: #4ec9b0;
+}
+.text-token-yellow {
+  color: #dcdcaa;
+}
+.light .text-token-blue {
+  color: #1a6fc4;
+}
+.light .text-token-orange {
+  color: #a0562f;
+}
+.light .text-token-purple {
+  color: #9d4a8e;
+}
+.light .text-token-mint {
+  color: #0f8f74;
+}
+.light .text-token-yellow {
+  color: #8a7a2c;
+}
+
+/* Terminal panel: dark-only code surface (VS Code look in both themes) */
+.terminal-panel {
+  background: #1e1e1e;
+  border-color: #3a3a3a;
+  color: #d4d4d4;
+}
+.terminal-panel .terminal-titlebar {
+  background: #2d2d2d;
+  border-bottom-color: #3a3a3a;
+  color: #858585;
+}
+.terminal-panel .text-text-muted,
+.terminal-panel .text-muted-foreground {
+  color: #858585;
+}
+.terminal-panel .text-text-secondary {
+  color: #a8a8a8;
+}
+.terminal-panel .text-text-disabled {
+  color: #6e6e6e;
+}
+.terminal-panel .text-foreground,
+.terminal-panel .text-text-primary {
+  color: #d4d4d4;
+}
+.terminal-panel label.text-primary-foreground {
+  color: #d4d4d4;
+}
+.terminal-panel .text-primary {
+  color: #4ec9b0;
+}
+.terminal-panel .text-token-blue {
+  color: #569cd6;
+}
+.terminal-panel .text-token-orange {
+  color: #ce9178;
+}
+.terminal-panel .text-token-purple {
+  color: #c586c0;
+}
+.terminal-panel .text-token-mint {
+  color: #4ec9b0;
+}
+.terminal-panel .text-token-yellow {
+  color: #dcdcaa;
+}
+.terminal-panel .border-border,
+.terminal-panel .border-border\/60,
+.terminal-panel .border-border\/50 {
+  border-color: #3a3a3a;
+}
+
+/* Keep form fields in terminal panels as dark editor inputs in both themes */
+.terminal-panel input,
+.terminal-panel textarea,
+.terminal-panel select {
+  background-color: #252526;
+  color: #d4d4d4;
+  border-color: #3f3f3f;
+}
+.terminal-panel input::placeholder,
+.terminal-panel textarea::placeholder {
+  color: #858585;
+}
+.terminal-panel input:focus,
+.terminal-panel textarea:focus,
+.terminal-panel select:focus {
+  border-color: #4ec9b0;
+}
+.terminal-panel .text-danger {
+  color: #ff5f56;
+}
+
+/* ================================================================
+   YusufOS Desktop — floating app windows
+   The page becomes an OS desktop: each section is a draggable-
+   looking application window floating over a soft wallpaper.
+   ================================================================ */
+
+/* ---- Desktop wallpaper (replaces the dotted grid) ---- */
+.os-desktop {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(60% 40% at 12% 8%, rgba(86, 156, 214, 0.08), transparent 70%),
+    radial-gradient(50% 35% at 88% 22%, rgba(78, 201, 176, 0.07), transparent 70%),
+    radial-gradient(45% 30% at 20% 80%, rgba(197, 134, 192, 0.06), transparent 70%),
+    radial-gradient(55% 40% at 85% 75%, rgba(255, 189, 46, 0.05), transparent 70%);
+  background-attachment: fixed;
+}
+.light .os-desktop {
+  background-image:
+    radial-gradient(60% 40% at 12% 8%, rgba(26, 111, 196, 0.07), transparent 70%),
+    radial-gradient(50% 35% at 88% 22%, rgba(15, 143, 116, 0.06), transparent 70%),
+    radial-gradient(45% 30% at 20% 80%, rgba(157, 74, 142, 0.05), transparent 70%),
+    radial-gradient(55% 40% at 85% 75%, rgba(138, 122, 44, 0.04), transparent 70%);
+}
+
+/* ---- Floating app window shell ---- */
+.app-window {
+  position: relative;
+  border-radius: 10px;
+  background: #1e1e1e;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 12px 24px -8px rgba(0, 0, 0, 0.55),
+    0 32px 64px -16px rgba(0, 0, 0, 0.5);
+  color: #d4d4d4;
+  transition: transform 0.4s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.4s ease;
+}
+.light .app-window {
+  background: #fdfdfd;
+  border-color: rgba(15, 15, 15, 0.12);
+  box-shadow:
+    0 1px 2px rgba(15, 15, 15, 0.08),
+    0 16px 32px -12px rgba(15, 15, 15, 0.22),
+    0 40px 80px -24px rgba(15, 15, 15, 0.18);
+  color: #1f1f1f;
+}
+.app-window:hover {
+  transform: rotate(0deg) translateY(-3px) scale(1.004);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.4),
+    0 20px 40px -10px rgba(0, 0, 0, 0.6),
+    0 48px 96px -24px rgba(0, 0, 0, 0.55);
+}
+.light .app-window:hover {
+  box-shadow:
+    0 2px 4px rgba(15, 15, 15, 0.08),
+    0 24px 48px -16px rgba(15, 15, 15, 0.26),
+    0 56px 112px -32px rgba(15, 15, 15, 0.2);
+}
+
+/* ---- Translucent glass window (3D scene visible behind content) ---- */
+.app-window.app-window-glass {
+  background: rgba(30, 30, 30, 0.4);
+  isolation: isolate;
+}
+.light .app-window.app-window-glass {
+  background: rgba(250, 250, 250, 0.4);
+}
+.app-window.app-window-glass .terminal-panel {
+  background: rgba(30, 30, 30, 0.3);
+}
+.app-window.app-window-glass .terminal-panel .terminal-titlebar {
+  background: rgba(45, 45, 45, 0.45);
+}
+/* Background layer inside a window (3D scene, renders behind all content) */
+.app-window .app-window-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* ---- macOS-style menu bar ---- */
+.win-menubar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.375rem 0.875rem;
+  background: #252526;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  user-select: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+}
+.win-menubar::-webkit-scrollbar {
+  display: none;
+}
+.light .win-menubar {
+  background: #f1f1f1;
+  border-bottom-color: rgba(15, 15, 15, 0.08);
+}
+.win-menubar .win-app-name {
+  font-weight: 700;
+  padding-right: 0.875rem;
+  margin-right: 0.125rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+}
+.light .win-menubar .win-app-name {
+  filter: brightness(0.55) saturate(1.4);
+}
+.light .win-sidebar-item.win-sidebar-active {
+  color: var(--app-accent, #4ec9b0);
+}
+.light .win-menubar .win-app-name {
+  border-right-color: rgba(15, 15, 15, 0.14);
+}
+.win-menubar button {
+  background: none;
+  border: 0;
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: #a8a8a8;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: default;
+  flex-shrink: 0;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.light .win-menubar button {
+  color: #4a4a4a;
+}
+.win-menubar button:hover {
+  color: #e0e0e0;
+  background: rgba(255, 255, 255, 0.06);
+}
+.light .win-menubar button:hover {
+  color: #1f1f1f;
+  background: rgba(15, 15, 15, 0.06);
+}
+
+/* ---- Editor tabs row ---- */
+.win-tabs {
+  display: flex;
+  align-items: stretch;
+  background: #252526;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.win-tabs::-webkit-scrollbar {
+  display: none;
+}
+.light .win-tabs {
+  background: #f1f1f1;
+  border-bottom-color: rgba(15, 15, 15, 0.08);
+}
+.win-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  color: #858585;
+  white-space: nowrap;
+  border-top: 2px solid transparent;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.light .win-tab {
+  border-right-color: rgba(15, 15, 15, 0.08);
+  color: #6e6e6e;
+}
+.win-tab.win-tab-active {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  border-top-color: var(--app-accent, #4ec9b0);
+}
+.light .win-tab.win-tab-active {
+  background: #fdfdfd;
+  color: #1f1f1f;
+}
+.win-tab .win-tab-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--app-accent, #4ec9b0);
+}
+
+/* ---- Sidebar (file explorer / inspector) ---- */
+.win-sidebar {
+  background: #252526;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.light .win-sidebar {
+  background: #f1f1f1;
+  border-right-color: rgba(15, 15, 15, 0.08);
+}
+.win-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  color: #858585;
+  border-radius: 0;
+  border-left: 2px solid transparent;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.light .win-sidebar-item {
+  color: #6e6e6e;
+}
+.win-sidebar-item:hover {
+  color: #d4d4d4;
+  background: rgba(255, 255, 255, 0.04);
+}
+.light .win-sidebar-item:hover {
+  color: #1f1f1f;
+  background: rgba(15, 15, 15, 0.05);
+}
+.win-sidebar-item.win-sidebar-active {
+  color: #d4d4d4;
+  background: rgba(255, 255, 255, 0.06);
+  border-left-color: var(--app-accent, #4ec9b0);
+}
+.light .win-sidebar-item.win-sidebar-active {
+  color: #1f1f1f;
+  background: rgba(15, 15, 15, 0.06);
+}
+
+/* ---- Status bar (VS Code style) ---- */
+.win-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.25rem 0.875rem;
+  background: #007acc;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border-bottom-left-radius: 9px;
+  border-bottom-right-radius: 9px;
+  user-select: none;
+}
+.light .win-statusbar {
+  background: #0f8f74;
+}
+.win-statusbar .win-status-group {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+.win-statusbar .win-status-sep {
+  opacity: 0.45;
+}
+
+/* ---- Accent helpers ---- */
+.app-window .win-accent-text {
+  color: var(--app-accent, #4ec9b0);
+}
+.app-window .win-accent-bg {
+  background-color: var(--app-accent, #4ec9b0);
+}
+
+/* ---- Floating tilt presets ---- */
+.win-tilt-left {
+  transform: rotate(-0.7deg);
+}
+.win-tilt-right {
+  transform: rotate(0.7deg);
+}
+.win-tilt-slight {
+  transform: rotate(-0.35deg);
+}
+@media (max-width: 768px) {
+  .win-tilt-left,
+  .win-tilt-right,
+  .win-tilt-slight {
+    transform: none;
+  }
+}
+
