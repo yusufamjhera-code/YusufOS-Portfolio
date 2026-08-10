@@ -10,16 +10,12 @@ import {
   GraduationCap,
   Timeline,
   Mail,
-  Sun,
-  Moon,
-  Monitor,
   FileText,
   Send,
   Info,
   Accessibility,
 } from "lucide-react";
 import { useNavigation } from "@/components/providers/NavigationProvider";
-import { useTheme } from "@/components/providers/ThemeProvider";
 import { useMotion } from "@/components/providers/MotionProvider";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { siteConfig } from "@/lib/site";
@@ -27,7 +23,6 @@ import type { CommandItem } from "@/components/navigation/CommandPalette";
 
 export const useCommandPaletteCommands = (): CommandItem[] => {
   const { setActiveSection, closeCommandPalette } = useNavigation();
-  const { theme, setTheme } = useTheme();
   const { reducedMotion, setReducedMotion } = useMotion();
 
   return useMemo(() => {
@@ -45,11 +40,6 @@ export const useCommandPaletteCommands = (): CommandItem[] => {
     const openUrl = (url: string) => {
       closeCommandPalette();
       window.open(url, "_blank", "noopener,noreferrer");
-    };
-
-    const switchTheme = (next: "light" | "dark" | "system") => {
-      setTheme(next);
-      closeCommandPalette();
     };
 
     const navigationCommands: CommandItem[] = [
@@ -71,10 +61,7 @@ export const useCommandPaletteCommands = (): CommandItem[] => {
     ];
 
     const themeCommands: CommandItem[] = [
-      { id: "theme-dark", name: "Use Dark Theme", description: "Current: " + (theme === "dark" ? "dark" : theme === "light" ? "light" : "system"), icon: <Moon className="h-5 w-5" />, keywords: ["dark", "mode", "night"], group: "Theme", action: () => switchTheme("dark") },
-      { id: "theme-light", name: "Use Light Theme", description: "Current: " + (theme === "dark" ? "dark" : theme === "light" ? "light" : "system"), icon: <Sun className="h-5 w-5" />, keywords: ["light", "mode", "day"], group: "Theme", action: () => switchTheme("light") },
-      { id: "theme-system", name: "Use System Theme", description: "Follow OS preference", icon: <Monitor className="h-5 w-5" />, keywords: ["auto", "default", "system"], group: "Theme", action: () => switchTheme("system") },
-      { id: "toggle-motion", name: reducedMotion ? "Enable Animations" : "Reduce Motion", description: reducedMotion ? "Re-enable all animations" : "Minimize animations for accessibility", icon: <Accessibility className="h-5 w-5" />, keywords: ["animation", "a11y", "accessibility", "motion"], group: "Theme", action: () => { setReducedMotion(!reducedMotion); closeCommandPalette(); } },
+      { id: "toggle-motion", name: reducedMotion ? "Enable Animations" : "Reduce Motion", description: reducedMotion ? "Re-enable all animations" : "Minimize animations for accessibility", icon: <Accessibility className="h-5 w-5" />, keywords: ["animation", "a11y", "accessibility", "motion"], group: "System", action: () => { setReducedMotion(!reducedMotion); closeCommandPalette(); } },
     ];
 
     const systemCommands: CommandItem[] = [
@@ -82,5 +69,5 @@ export const useCommandPaletteCommands = (): CommandItem[] => {
     ];
 
     return [...navigationCommands, ...actionCommands, ...themeCommands, ...systemCommands];
-  }, [setActiveSection, closeCommandPalette, reducedMotion, setReducedMotion, theme, setTheme]);
+  }, [setActiveSection, closeCommandPalette, reducedMotion, setReducedMotion]);
 };

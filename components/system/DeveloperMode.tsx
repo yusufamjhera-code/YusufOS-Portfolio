@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useMotion } from "@/components/providers/MotionProvider";
-import { useTheme } from "@/components/providers/ThemeProvider";
 import {
   Terminal,
   X,
@@ -63,7 +62,6 @@ const PERFORMANCE_INFO = {
 
 export const DeveloperMode: FC = () => {
   const { reducedMotion } = useMotion();
-  const { setTheme, resolvedTheme } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
 
@@ -80,6 +78,19 @@ export const DeveloperMode: FC = () => {
     };
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
+
+  // Lock the page behind while open so wheel gestures stay inside the modal
+  useEffect(() => {
+    if (!isOpen) return;
+    const lenis = (window as unknown as { __lenis?: { stop(): void; start(): void } }).__lenis;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    lenis?.stop();
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      lenis?.start();
+    };
   }, [isOpen]);
 
   const copyToClipboard = async (text: string, label: string) => {
@@ -188,10 +199,8 @@ export const DeveloperMode: FC = () => {
                     <div><dt className="text-muted-foreground">Deployment</dt><dd className="font-mono">Firebase Hosting</dd></div>
                     <div><dt className="text-muted-foreground">Theme</dt>
                       <dd className="flex items-center gap-2">
-                        <span className="font-mono capitalize">{resolvedTheme}</span>
-                        <Button variant="ghost" size="sm" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
-                          Toggle
-                        </Button>
+                        <span className="font-mono">Dark</span>
+                        <span className="w-2 h-2 rounded-full bg-green-500" />
                       </dd>
                     </div>
                     <div><dt className="text-muted-foreground">Reduced Motion</dt>

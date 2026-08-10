@@ -13,11 +13,8 @@ import {
   GraduationCap,
   Timeline,
   Mail,
-  Sun,
-  Moon,
 } from "lucide-react";
 import { useNavigation } from "@/components/providers/NavigationProvider";
-import { useTheme } from "@/components/providers/ThemeProvider";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { scrollToSection } from "@/lib/scroll";
 
@@ -44,7 +41,6 @@ const DOCK_ITEMS: DockItem[] = [
 
 export const FloatingDock: FC = () => {
   const { activeSection, setActiveSection } = useNavigation();
-  const { resolvedTheme, setTheme } = useTheme();
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const dockRef = useRef<HTMLDivElement>(null);
@@ -177,33 +173,6 @@ export const FloatingDock: FC = () => {
             </Tooltip>
           );
         })}
-
-        {/* Theme Toggle */}
-        <Tooltip content={`Switch to ${resolvedTheme === "dark" ? "Light" : "Dark"} mode`} side="top">
-          <motion.button
-            className={cn(
-              "relative flex items-center justify-center rounded-full",
-              isMobile ? "p-1.5" : "p-2",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-              "text-muted-foreground hover:text-foreground hover:bg-accent/10",
-              "transition-all duration-200 ease-out"
-            )}
-            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-            onMouseEnter={() => setHoveredItem("theme")}
-            onMouseLeave={() => setHoveredItem(null)}
-            aria-label={`Switch to ${resolvedTheme === "dark" ? "Light" : "Dark"} mode`}
-          >
-            {resolvedTheme === "dark" ? (
-              <motion.span layout className="flex items-center justify-center">
-                <Sun className={cn(isMobile ? "h-4 w-4" : "h-5 w-5")} aria-hidden="true" />
-              </motion.span>
-            ) : (
-              <motion.span layout className="flex items-center justify-center">
-                <Moon className={cn(isMobile ? "h-4 w-4" : "h-5 w-5")} aria-hidden="true" />
-              </motion.span>
-            )}
-          </motion.button>
-        </Tooltip>
       </motion.div>
     </motion.div>
   );

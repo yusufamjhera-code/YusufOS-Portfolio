@@ -108,17 +108,6 @@ export const HiddenDiscoveries: FC = () => {
         });
       }
 
-      // Ctrl/Cmd + Shift + T for theme cycle
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === "T") {
-        e.preventDefault();
-        notify({
-          type: "info",
-          title: "Theme Shortcut",
-          message: "⌘⇧T - Cycle themes (System → Dark → Light)",
-          duration: 3000,
-        });
-      }
-
       // Ctrl/Cmd + Shift + M for motion toggle
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === "M") {
         e.preventDefault();

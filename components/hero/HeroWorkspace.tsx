@@ -39,11 +39,6 @@ export const HeroWorkspace: FC = () => {
     scrollToSection(section);
   };
 
-  const handleScroll = () => {
-    scrollToSection("identity");
-    setActiveSection("identity");
-  };
-
   return (
     <section
       id="home"
@@ -191,29 +186,6 @@ export const HeroWorkspace: FC = () => {
           </div>
         </motion.div>
       </div>
-
-      {/* Scroll Indicator */}
-      <motion.div
-        initial={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: reducedMotion ? 0 : 0.6, delay: 1.2, ease: "easeOut" }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-text-muted hover:text-foreground transition-colors cursor-pointer"
-        onClick={handleScroll}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => e.key === "Enter" && handleScroll()}
-        aria-label="Scroll to next section"
-      >
-        <motion.div
-          animate={reducedMotion ? undefined : { y: [0, 6, 0] }}
-          transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-          className="flex items-center justify-center w-9 h-9 rounded-full border border-[#4ec9b0]/40 text-token-mint bg-[#4ec9b0]/10"
-          aria-hidden="true"
-        >
-          <ArrowDown className="h-4 w-4" />
-        </motion.div>
-        <span className="text-xs font-medium font-mono uppercase tracking-widest">$ scroll</span>
-      </motion.div>
     </section>
   );
 };

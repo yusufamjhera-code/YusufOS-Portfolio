@@ -110,6 +110,7 @@ export const TabsContent: FC<TabsContentProps> = ({ value, className, children }
 
   return (
     <motion.div
+      data-lenis-prevent
       className={cn("mt-2", className)}
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}

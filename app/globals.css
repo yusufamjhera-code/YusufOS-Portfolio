@@ -9,11 +9,86 @@
   display: none;
 }
 
+/* ---- Custom cursor (dot + diamond reticle) ---- */
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea {
+    cursor: text !important;
+  }
+}
+
+.cur-dot,
+.cur-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+  display: none;
+}
+
+html.has-custom-cursor .cur-dot,
+html.has-custom-cursor .cur-ring {
+  display: block;
+}
+
+/* Dot follows the pointer exactly */
+.cur-dot {
+  z-index: 9999;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--accent-primary);
+  box-shadow:
+    0 0 8px var(--accent-primary),
+    0 0 20px color-mix(in srgb, var(--accent-primary) 55%, transparent);
+}
+
+/* Diamond reticle anchor; trails and rests centered on the dot */
+.cur-ring {
+  z-index: 9998;
+  width: 0;
+  height: 0;
+}
+.cur-ring-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid color-mix(in srgb, var(--accent-primary) 60%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent-primary) 4%, transparent);
+  transform: translate(-50%, -50%) rotate(45deg) scale(1);
+  mix-blend-mode: difference;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0, 0, 1),
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+.cur-ring-inner-hover {
+  transform: translate(-50%, -50%) rotate(45deg) scale(1.55);
+  border-color: var(--accent-secondary);
+  background: color-mix(in srgb, var(--accent-primary) 14%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent-primary) 45%, transparent);
+}
+.cur-ring-inner-pressed {
+  transform: translate(-50%, -50%) rotate(45deg) scale(0.7);
+}
+.cur-hidden {
+  opacity: 0;
+}
+
 /* ================================================================
    YusufOS — Design Tokens — "Terminal Code" theme
    A VS Code dark-terminal inspired palette (mint #4EC9B0 accent,
-   syntax highlight colors, JetBrains Mono). Dark is the default;
-   `.light` switches to a light "editor" palette.
+   syntax highlight colors, JetBrains Mono). Dark is the only theme.
    ================================================================ */
 
 :root {
@@ -77,57 +152,10 @@
   --motion-hover: 200ms;
 }
 
-.light {
-  --surface-primary: #ffffff;
-  --surface-secondary: #f6f6f6;
-  --surface-tertiary: #fbfbfb;
-  --surface-overlay: rgba(255, 255, 255, 0.72);
-  --surface-floating: #ffffff;
-
-  --text-primary: #1f1f1f;
-  --text-secondary: #4a4a4a;
-  --text-muted: #6e6e6e;
-  --text-disabled: #9a9a9a;
-
-  --accent-primary: #0f8f74;
-  --accent-secondary: #1a6fc4;
-  --accent-success: #15803d;
-  --accent-warning: #b45309;
-  --accent-error: #dc2626;
-
-  --border-primary: #e4e4e4;
-  --border-subtle: rgba(15, 15, 15, 0.08);
-  --border-focus: #0f8f74;
-
-  --gradient-primary: linear-gradient(135deg, #0f8f74 0%, #0c6e5a 100%);
-  --gradient-accent: linear-gradient(135deg, #1a6fc4 0%, #15589c 100%);
-  --gradient-success: linear-gradient(135deg, #15803d 0%, #116b33 100%);
-
-  --background: var(--surface-primary);
-  --foreground: var(--text-primary);
-  --card: var(--surface-tertiary);
-  --card-foreground: var(--text-primary);
-  --popover: var(--surface-floating);
-  --popover-foreground: var(--text-primary);
-  --primary: var(--accent-primary);
-  --primary-foreground: #ffffff;
-  --secondary: #f1f1f1;
-  --secondary-foreground: var(--text-primary);
-  --muted: #f1f1f1;
-  --muted-foreground: var(--text-secondary);
-  --accent: #f1f1f1;
-  --accent-foreground: var(--text-primary);
-  --destructive: var(--accent-error);
-  --destructive-foreground: #ffffff;
-  --border: var(--border-primary);
-  --input: #d9d9d9;
-  --ring: var(--accent-primary);
-}
-
 /* ================================================================
    Tailwind v4 theme mapping
    `@theme inline` resolves utilities to the runtime CSS variables
-   above so `.dark` / `.light` class switching works.
+   above (dark is the only theme).
    ================================================================ */
 
 @theme inline {
@@ -273,6 +301,7 @@
 
   html {
     scroll-behavior: smooth;
+    color-scheme: dark;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -310,6 +339,15 @@
   background: var(--text-secondary);
 }
 
+/* ---- Hide the main page scrollbar (the page still scrolls) ---- */
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+
 /* ---- Accessibility: visible focus ---- */
 :focus-visible {
   outline: 2px solid var(--ring);
@@ -329,57 +367,6 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* ================================================================
-   Custom cursor
-   ================================================================ */
-
-html.custom-cursor,
-html.custom-cursor * {
-  cursor: none !important;
-}
-
-.cursor-dot,
-.cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 9999;
-  border-radius: 9999px;
-  pointer-events: none;
-  will-change: transform;
-  display: none;
-}
-
-html.custom-cursor .cursor-dot,
-html.custom-cursor .cursor-ring {
-  display: block;
-}
-
-.cursor-dot {
-  width: 6px;
-  height: 6px;
-  background: var(--accent-primary);
-  box-shadow: 0 0 10px var(--accent-primary);
-}
-
-.cursor-ring {
-  width: 34px;
-  height: 34px;
-  border: 1.5px solid rgba(78, 201, 176, 0.55);
-  transition:
-    width 0.2s ease,
-    height 0.2s ease,
-    border-color 0.2s ease,
-    background-color 0.2s ease;
-}
-
-.cursor-ring.cursor-ring-hover {
-  width: 58px;
-  height: 58px;
-  border-color: rgba(39, 201, 63, 0.6);
-  background: rgba(78, 201, 176, 0.08);
 }
 
 /* ================================================================
@@ -442,21 +429,6 @@ html.custom-cursor .cursor-ring {
 }
 .text-token-yellow {
   color: #dcdcaa;
-}
-.light .text-token-blue {
-  color: #1a6fc4;
-}
-.light .text-token-orange {
-  color: #a0562f;
-}
-.light .text-token-purple {
-  color: #9d4a8e;
-}
-.light .text-token-mint {
-  color: #0f8f74;
-}
-.light .text-token-yellow {
-  color: #8a7a2c;
 }
 
 /* Terminal panel: dark-only code surface (VS Code look in both themes) */
@@ -548,13 +520,6 @@ html.custom-cursor .cursor-ring {
     radial-gradient(55% 40% at 85% 75%, rgba(255, 189, 46, 0.05), transparent 70%);
   background-attachment: fixed;
 }
-.light .os-desktop {
-  background-image:
-    radial-gradient(60% 40% at 12% 8%, rgba(26, 111, 196, 0.07), transparent 70%),
-    radial-gradient(50% 35% at 88% 22%, rgba(15, 143, 116, 0.06), transparent 70%),
-    radial-gradient(45% 30% at 20% 80%, rgba(157, 74, 142, 0.05), transparent 70%),
-    radial-gradient(55% 40% at 85% 75%, rgba(138, 122, 44, 0.04), transparent 70%);
-}
 
 /* ---- Floating app window shell ---- */
 .app-window {
@@ -569,15 +534,6 @@ html.custom-cursor .cursor-ring {
   color: #d4d4d4;
   transition: transform 0.4s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.4s ease;
 }
-.light .app-window {
-  background: #fdfdfd;
-  border-color: rgba(15, 15, 15, 0.12);
-  box-shadow:
-    0 1px 2px rgba(15, 15, 15, 0.08),
-    0 16px 32px -12px rgba(15, 15, 15, 0.22),
-    0 40px 80px -24px rgba(15, 15, 15, 0.18);
-  color: #1f1f1f;
-}
 .app-window:hover {
   transform: rotate(0deg) translateY(-3px) scale(1.004);
   box-shadow:
@@ -585,20 +541,11 @@ html.custom-cursor .cursor-ring {
     0 20px 40px -10px rgba(0, 0, 0, 0.6),
     0 48px 96px -24px rgba(0, 0, 0, 0.55);
 }
-.light .app-window:hover {
-  box-shadow:
-    0 2px 4px rgba(15, 15, 15, 0.08),
-    0 24px 48px -16px rgba(15, 15, 15, 0.26),
-    0 56px 112px -32px rgba(15, 15, 15, 0.2);
-}
 
 /* ---- Translucent glass window (3D scene visible behind content) ---- */
 .app-window.app-window-glass {
   background: rgba(30, 30, 30, 0.4);
   isolation: isolate;
-}
-.light .app-window.app-window-glass {
-  background: rgba(250, 250, 250, 0.4);
 }
 .app-window.app-window-glass .terminal-panel {
   background: rgba(30, 30, 30, 0.3);
@@ -634,25 +581,12 @@ html.custom-cursor .cursor-ring {
 .win-menubar::-webkit-scrollbar {
   display: none;
 }
-.light .win-menubar {
-  background: #f1f1f1;
-  border-bottom-color: rgba(15, 15, 15, 0.08);
-}
 .win-menubar .win-app-name {
   font-weight: 700;
   padding-right: 0.875rem;
   margin-right: 0.125rem;
   border-right: 1px solid rgba(255, 255, 255, 0.12);
   flex-shrink: 0;
-}
-.light .win-menubar .win-app-name {
-  filter: brightness(0.55) saturate(1.4);
-}
-.light .win-sidebar-item.win-sidebar-active {
-  color: var(--app-accent, #4ec9b0);
-}
-.light .win-menubar .win-app-name {
-  border-right-color: rgba(15, 15, 15, 0.14);
 }
 .win-menubar button {
   background: none;
@@ -666,16 +600,9 @@ html.custom-cursor .cursor-ring {
   flex-shrink: 0;
   transition: color 0.15s ease, background-color 0.15s ease;
 }
-.light .win-menubar button {
-  color: #4a4a4a;
-}
 .win-menubar button:hover {
   color: #e0e0e0;
   background: rgba(255, 255, 255, 0.06);
-}
-.light .win-menubar button:hover {
-  color: #1f1f1f;
-  background: rgba(15, 15, 15, 0.06);
 }
 
 /* ---- Editor tabs row ---- */
@@ -692,10 +619,6 @@ html.custom-cursor .cursor-ring {
 .win-tabs::-webkit-scrollbar {
   display: none;
 }
-.light .win-tabs {
-  background: #f1f1f1;
-  border-bottom-color: rgba(15, 15, 15, 0.08);
-}
 .win-tab {
   display: inline-flex;
   align-items: center;
@@ -707,18 +630,10 @@ html.custom-cursor .cursor-ring {
   border-top: 2px solid transparent;
   transition: color 0.15s ease, background-color 0.15s ease;
 }
-.light .win-tab {
-  border-right-color: rgba(15, 15, 15, 0.08);
-  color: #6e6e6e;
-}
 .win-tab.win-tab-active {
   background: #1e1e1e;
   color: #d4d4d4;
   border-top-color: var(--app-accent, #4ec9b0);
-}
-.light .win-tab.win-tab-active {
-  background: #fdfdfd;
-  color: #1f1f1f;
 }
 .win-tab .win-tab-dot {
   width: 8px;
@@ -734,10 +649,6 @@ html.custom-cursor .cursor-ring {
   font-family: var(--font-mono);
   font-size: 12px;
 }
-.light .win-sidebar {
-  background: #f1f1f1;
-  border-right-color: rgba(15, 15, 15, 0.08);
-}
 .win-sidebar-item {
   display: flex;
   align-items: center;
@@ -748,25 +659,14 @@ html.custom-cursor .cursor-ring {
   border-left: 2px solid transparent;
   transition: color 0.15s ease, background-color 0.15s ease;
 }
-.light .win-sidebar-item {
-  color: #6e6e6e;
-}
 .win-sidebar-item:hover {
   color: #d4d4d4;
   background: rgba(255, 255, 255, 0.04);
-}
-.light .win-sidebar-item:hover {
-  color: #1f1f1f;
-  background: rgba(15, 15, 15, 0.05);
 }
 .win-sidebar-item.win-sidebar-active {
   color: #d4d4d4;
   background: rgba(255, 255, 255, 0.06);
   border-left-color: var(--app-accent, #4ec9b0);
-}
-.light .win-sidebar-item.win-sidebar-active {
-  color: #1f1f1f;
-  background: rgba(15, 15, 15, 0.06);
 }
 
 /* ---- Status bar (VS Code style) ---- */
@@ -783,9 +683,6 @@ html.custom-cursor .cursor-ring {
   border-bottom-left-radius: 9px;
   border-bottom-right-radius: 9px;
   user-select: none;
-}
-.light .win-statusbar {
-  background: #0f8f74;
 }
 .win-statusbar .win-status-group {
   display: flex;

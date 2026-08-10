@@ -11,7 +11,7 @@ interface ProvidersProps {
 
 export const Providers: FC<ProvidersProps> = ({ children }) => {
   return (
-    <ThemeProvider defaultTheme="system">
+    <ThemeProvider>
       <MotionProvider>
         <NavigationProvider>{children}</NavigationProvider>
       </MotionProvider>

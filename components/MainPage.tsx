@@ -15,7 +15,6 @@ import { InitializeConnection } from "@/components/contact/InitializeConnection"
 import { SystemFooter } from "@/components/system/SystemFooter";
 import { NotificationProvider } from "@/components/system/NotificationSystem";
 import { HiddenDiscoveries } from "@/components/system/HiddenDiscoveries";
-import { CustomCursor } from "@/components/system/CustomCursor";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { TechMarquee } from "@/components/ui/TerminalMarquee";
@@ -70,9 +69,6 @@ export const MainPage: FC = () => {
 
       {/* Smooth Scrolling */}
       <SmoothScroll />
-
-      {/* Custom Cursor */}
-      <CustomCursor />
 
       {/* Main Content */}
       <main id="main-content" className="relative min-h-screen os-desktop">
